@@ -5,7 +5,7 @@ Only public or synthetic data is exported, and only in aggregated form:
   - FT Global MBA ranking history (public FT tables)            -> assets/data/ft-mba.json
   - ShanghaiRanking GRAS 2025 subject tables (public)            -> assets/data/gras-2025.json
   - Sparkov synthetic credit-card transactions (aggregated)      -> assets/data/fraud.json
-Also draws the static home-page chart (includes/hero-chart.html) from the fraud data.
+Also draws the static home-page chart (includes/hero-chart.html) from the FT data.
 
 The Nigeria GHS-Panel research data is deliberately not exported while that research is ongoing.
 
@@ -180,52 +180,42 @@ def build_fraud():
 
 # ---------------------------------------------------------------- Home-page chart (static SVG)
 def build_hero_chart():
-    """Writes includes/hero-chart.html from the fraud data: fraud rate by hour of day, noon to noon."""
-    d = json.loads((OUT / "fraud.json").read_text(encoding="utf-8"))
-    n, f = [0] * 24, [0] * 24
-    for hr, *_, tx, fr in d["hour"]:
-        n[hr] += tx
-        f[hr] += fr
-    rate = [100 * f[h] / n[h] for h in range(24)]
-    night = [22, 23, 0, 1, 2, 3]  # 10 pm to 4 am
-    day = [h for h in range(24) if h not in night]
-    night_rate = 100 * sum(f[h] for h in night) / sum(n[h] for h in night)
-    day_rate = 100 * sum(f[h] for h in day) / sum(n[h] for h in day)
-    order = list(range(12, 24)) + list(range(12))  # start at noon so the night hours sit together
-    labels = {12: "noon", 18: "6 pm", 0: "midnight", 6: "6 am"}
-
-    W, H, L, R, T, B, YMAX = 560, 300, 38, 548, 40, 262, 3
-    slot = (R - L) / 24
-    bw = slot * 0.72
+    """Writes includes/hero-chart.html from the FT data: schools in the top 100 by region, 2001-2026."""
+    d = json.loads((OUT / "ft-mba.json").read_text(encoding="utf-8"))
+    start = d["years"].index(2001)  # the FT ranked 50 schools in 1999 and 75 in 2000; 100 from 2001
+    years = d["years"][start:]
+    series = [  # (region, label, colour, emphasis)
+        ("Europe", "Europe excl. UK", "#76b7b2", False),
+        ("Asia", "Asia", "#4e79a7", False),
+        ("USA", "United States", "#e15759", True),
+    ]
+    vals = {k: d["regionCounts"][k][start:] for k, *_ in series}
+    W, H, L, R, T, B, YMAX = 560, 300, 38, 400, 14, 262, 60
+    x = lambda yr: L + (yr - years[0]) / (years[-1] - years[0]) * (R - L)
     y = lambda v: B - v / YMAX * (B - T)
     out = [f'<svg class="hero-svg" viewBox="0 0 {W} {H + 26}" role="img" aria-labelledby="hc-title hc-desc">',
-           '<title id="hc-title">Share of card transactions that were fraudulent, by hour of day</title>',
-           f'<desc id="hc-desc">From 10 pm to 4 am, {night_rate:.1f}% of transactions were fraudulent; '
-           f'the rest of the day, {day_rate:.2f}%. Highest hour: 11 pm at {rate[23]:.1f}%. '
-           f'Synthetic data, {d["total"][0]:,} transactions.</desc>']
-    for g in range(0, YMAX + 1):
+           f'<title id="hc-title">Schools in the FT Global MBA top 100 by region, {years[0]} to {years[-1]}</title>']
+    out.append('<desc id="hc-desc">' + "; ".join(
+        f"{lab}: {vals[k][0]:.0f} schools in {years[0]}, {vals[k][-1]:.0f} in {years[-1]}" for k, lab, *_ in series)
+        + f". United States peak: {max(vals['USA']):.0f} schools in {years[vals['USA'].index(max(vals['USA']))]}.</desc>")
+    for g in range(0, YMAX + 1, 20):
         out.append(f'<line class="grid" x1="{L}" x2="{R}" y1="{y(g):.1f}" y2="{y(g):.1f}"/>')
-        out.append(f'<text class="axis" x="{L - 6}" y="{y(g) + 4:.1f}" text-anchor="end">{g}{"%" if g == YMAX else ""}</text>')
-    for i, h in enumerate(order):
-        x0 = L + i * slot + (slot - bw) / 2
-        hot = h in night
-        cls = "bar bar--hot" if hot else "bar"
-        out.append(f'<rect class="{cls}" style="--i:{i}" x="{x0:.1f}" y="{y(rate[h]):.1f}" width="{bw:.1f}" '
-                   f'height="{B - y(rate[h]):.1f}" rx="1.5"><title>{h % 12 or 12} {"am" if h < 12 else "pm"}: {rate[h]:.2f}%</title></rect>')
-        if h in labels:
-            out.append(f'<text class="axis" x="{x0 + bw / 2:.1f}" y="{B + 20}" text-anchor="middle">{labels[h]}</text>')
-    # annotations: one over the night cluster, one over the daytime bars
-    nx = L + (order.index(22) + 3) * slot
-    out.append(f'<text class="end-label note note--hot" x="{nx:.1f}" y="{y(YMAX) - 14:.1f}" text-anchor="middle">'
-               f'10 pm–4 am <tspan class="end-value">{night_rate:.1f}%</tspan></text>')
-    dx = L + 5 * slot
-    out.append(f'<text class="end-label note" x="{dx:.1f}" y="{y(day_rate) - 14:.1f}" text-anchor="middle">'
-               f'Rest of day <tspan class="end-value">{day_rate:.1f}%</tspan></text>')
+        out.append(f'<text class="axis" x="{L - 6}" y="{y(g) + 4:.1f}" text-anchor="end">{g}</text>')
+    for yr in years[::5]:
+        out.append(f'<text class="axis" x="{x(yr):.1f}" y="{B + 20}" text-anchor="middle">{yr}</text>')
+    for i, (k, lab, col, hot) in enumerate(series):
+        pts = [(x(yr), y(v)) for yr, v in zip(years, vals[k])]
+        path = "M" + " L".join(f"{px:.1f},{py:.1f}" for px, py in pts)
+        cls = "line line--hot" if hot else "line"
+        out.append(f'<path class="{cls}" style="--i:{i}" d="{path}" stroke="{col}" pathLength="1"/>')
+        ex, ey = pts[-1]
+        out.append(f'<circle class="dot" style="--i:{i}" cx="{ex:.1f}" cy="{ey:.1f}" r="3.5" fill="{col}"/>')
+        out.append(f'<text class="end-label" style="--i:{i}" x="{ex + 9:.1f}" y="{ey + 4:.1f}" fill="{col}">'
+                   f'{lab} <tspan class="end-value">{vals[k][-1]:.0f}</tspan></text>')
     out.append("</svg>")
     target = Path("includes/hero-chart.html")
     target.write_text("\n".join(out) + "\n", encoding="utf-8")
-    print(f"wrote {target}  night {night_rate:.2f}%  day {day_rate:.3f}%  ratio {night_rate / day_rate:.1f}x")
-
+    print(f"wrote {target}")
 
 if __name__ == "__main__":
     import sys
