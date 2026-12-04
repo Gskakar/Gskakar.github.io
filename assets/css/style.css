@@ -1306,6 +1306,22 @@ main.wrap {
   font-weight: 400;
 }
 
+.hero-svg .bar {
+  fill: #bab0ac;
+}
+
+.hero-svg .bar--hot {
+  fill: #e15759;
+}
+
+.hero-svg .note {
+  fill: var(--muted);
+}
+
+.hero-svg .note--hot {
+  fill: #c0392f;
+}
+
 .chart-source {
   margin: 0;
   font-size: 0.8rem;
@@ -1316,6 +1332,12 @@ main.wrap {
 @keyframes draw {
   to {
     stroke-dashoffset: 0;
+  }
+}
+
+@keyframes grow {
+  to {
+    transform: scaleY(1);
   }
 }
 
@@ -1338,6 +1360,18 @@ main.wrap {
     opacity: 0;
     animation: appear 0.4s ease forwards;
     animation-delay: calc(var(--i) * 0.18s + 1.4s);
+  }
+
+  .hero-svg .bar {
+    transform-box: fill-box;
+    transform-origin: bottom;
+    transform: scaleY(0);
+    animation: grow 0.7s cubic-bezier(0.3, 0.7, 0.2, 1) forwards;
+    animation-delay: calc(var(--i) * 0.03s + 0.15s);
+  }
+
+  .hero-svg .note {
+    animation-delay: 1.1s;
   }
 
   .site-nav a,
