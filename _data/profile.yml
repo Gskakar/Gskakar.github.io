@@ -77,9 +77,6 @@ dashboards:
   - id: ft-mba
     project: ft-mba-ranking-analysis
     title: FT MBA ranking, 1999–2026
-  - id: energy-trilemma
-    project: energy-trilemma-workbook
-    title: Energy and internet access
   - id: fraud
     project: fraud-detection-responsible-ai
     title: Fraud & fairness audit

@@ -82,7 +82,7 @@ JSON files. Only aggregated, public, or synthetic data is written; household, fa
 never leave your computer.
 
 - To show a dashboard on a project page, add `dashboard: <id>` to its front matter (ids: `ft-mba`,
-  `gras-2025`, `energy-trilemma`, `fraud`).
+  `gras-2025`, `fraud`).
 - The tabs on the Dashboards page come from `dashboards:` in `_data/profile.yml`.
 - Chart code lives in `assets/js/dashboards.js`, one function per dashboard.
 

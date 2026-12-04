@@ -435,115 +435,6 @@
   }
 
   /* =====================================================================
-     3. Energy trilemma (Nigeria GHS-Panel)
-     ===================================================================== */
-  function energyDashboard(root, d) {
-    var ui = shell(root, {
-      title: "Energy and Internet Access: Nigeria, 2010–2022",
-      desc: "Pick an indicator, then compare six zones, urban vs rural, across five waves.",
-      source: d.source
-    });
-    var years = d.years, zones = d.zones;
-    var indByKey = {}; d.indicators.forEach(function (i) { indByKey[i.key] = i; });
-    var state = { ind: "Has Electricity", sector: "All", year: years[years.length - 1] };
-    var zoneColors = { "North Central": C.blue, "North East": C.orange, "North West": C.teal, "South East": C.purple, "South South": C.red, "South West": C.green };
-
-    function cell(y, z, s) { return d.cells[y + "|" + z + "|" + s] || {}; }
-    function fmt(v, key) {
-      if (v == null) return "–";
-      var k = indByKey[key || state.ind].kind;
-      return k === "num" ? v.toFixed(1) : v.toFixed(0) + "%";
-    }
-    function isPct(key) { return indByKey[key || state.ind].kind !== "num"; }
-
-    var pillars = [];
-    d.indicators.forEach(function (i) { if (pillars.indexOf(i.pillar) === -1) pillars.push(i.pillar); });
-    select(ui.controls, "Indicator", pillars.map(function (p) {
-      return { group: p === "Digital" ? "Digital access" : "Energy access", options: d.indicators.filter(function (i) { return i.pillar === p; }).map(function (i) { return { value: i.key, label: i.label }; }) };
-    }), state.ind, function (v) { state.ind = v; update(); });
-    segmented(ui.controls, "Area", [{ value: "All", label: "All" }, { value: "Urban", label: "Urban" }, { value: "Rural", label: "Rural" }], state.sector, function (v) { state.sector = v; update(); });
-    segmented(ui.controls, "Survey year", years.map(function (y) { return { value: y, label: String(y) }; }), state.year, function (v) { state.year = v; update(); });
-
-    var c1 = card(ui.grid, "", "National average in black; zones in colour.", { wide: true, height: 340 });
-    var chart1 = new Chart(c1.canvas, {
-      type: "line", data: { labels: years, datasets: [] },
-      options: {
-        interaction: { mode: "index", intersect: false },
-        scales: { x: { grid: { display: false } }, y: { beginAtZero: true } },
-        plugins: { legend: { position: "bottom" }, tooltip: { callbacks: { label: function (it) { return " " + it.dataset.label + ": " + fmt(it.parsed.y); } } } }
-      }
-    });
-    var c2 = card(ui.grid, "", "Urban vs rural households, by zone.", { height: 320 });
-    var chart2 = new Chart(c2.canvas, {
-      type: "bar", data: { labels: zones, datasets: [] },
-      options: {
-        indexAxis: "y",
-        scales: { x: { beginAtZero: true }, y: { grid: { display: false } } },
-        plugins: { legend: { position: "bottom" }, tooltip: { callbacks: { label: function (it) { return " " + it.dataset.label + ": " + fmt(it.parsed.x); } } } }
-      }
-    });
-    var c3 = card(ui.grid, "", "All share-of-households indicators at a glance.", { height: 320 });
-    var pctInds = d.indicators.filter(function (i) { return i.kind !== "num"; });
-    var pillarColor = { Security: C.blue, Digital: C.teal };
-    var chart3 = new Chart(c3.canvas, {
-      type: "bar",
-      data: { labels: pctInds.map(function (i) { return i.label; }), datasets: [{ data: [], borderRadius: 2, backgroundColor: pctInds.map(function (i) { return pillarColor[i.pillar]; }) }] },
-      options: {
-        indexAxis: "y",
-        scales: { x: { min: 0, max: 100, ticks: { callback: function (v) { return v + "%"; } } }, y: { grid: { display: false }, ticks: { font: { size: 11 } } } },
-        plugins: { legend: { display: false }, tooltip: { callbacks: { label: function (it) { return " " + it.parsed.x.toFixed(1) + "%"; } } } }
-      }
-    });
-
-    function update() {
-      var info = indByKey[state.ind];
-      c1.head.querySelector("h3").textContent = info.label + " over time" + (state.sector !== "All" ? " (" + state.sector.toLowerCase() + ")" : "");
-      c2.head.querySelector("h3").textContent = info.label + " by zone, " + state.year;
-      c3.head.querySelector("h3").textContent = "Snapshot, " + state.year + (state.sector !== "All" ? " (" + state.sector.toLowerCase() + ")" : "");
-      [c1, c2, c3].forEach(function (c) { c.canvas.setAttribute("aria-label", c.head.querySelector("h3").textContent); });
-
-      chart1.data.datasets = [{
-        label: "Nigeria", data: years.map(function (y) { return cell(y, "All", state.sector)[state.ind]; }),
-        borderColor: C.ink, backgroundColor: C.ink, borderWidth: 3.5, pointRadius: 4, order: 0
-      }].concat(zones.map(function (z) {
-        return { label: z, data: years.map(function (y) { return cell(y, z, state.sector)[state.ind]; }), borderColor: alpha(zoneColors[z], 0.85), backgroundColor: zoneColors[z], borderWidth: 1.8, pointRadius: 2.5, order: 1 };
-      }));
-      chart1.options.scales.y.max = isPct() ? 100 : undefined;
-      chart1.options.scales.y.ticks.callback = function (v) { return isPct() ? v + "%" : v; };
-      chart1.update();
-
-      chart2.data.datasets = [
-        { label: "Urban", data: zones.map(function (z) { return cell(state.year, z, "Urban")[state.ind]; }), backgroundColor: C.sky, borderRadius: 2 },
-        { label: "Rural", data: zones.map(function (z) { return cell(state.year, z, "Rural")[state.ind]; }), backgroundColor: C.amber, borderRadius: 2 }
-      ];
-      chart2.options.scales.x.max = isPct() ? 100 : undefined;
-      chart2.options.scales.x.ticks.callback = function (v) { return isPct() ? v + "%" : v; };
-      chart2.update();
-
-      var snap = pctInds.filter(function (i) { return cell(state.year, "All", state.sector)[i.key] != null; });
-      chart3.data.labels = snap.map(function (i) { return i.label; });
-      chart3.data.datasets[0].data = snap.map(function (i) { return cell(state.year, "All", state.sector)[i.key]; });
-      chart3.data.datasets[0].backgroundColor = snap.map(function (i) { return pillarColor[i.pillar]; });
-      chart3.update();
-
-      var now = cell(state.year, "All", state.sector)[state.ind];
-      var first = cell(years[0], "All", state.sector)[state.ind];
-      var urban = cell(state.year, "All", "Urban")[state.ind], rural = cell(state.year, "All", "Rural")[state.ind];
-      var zvals = zones.map(function (z) { return [z, cell(state.year, z, state.sector)[state.ind]]; }).filter(function (p) { return p[1] != null; })
-        .sort(function (a, b) { return b[1] - a[1]; });
-      var delta = now != null && first != null ? now - first : null;
-      var unit = isPct() ? " pts" : "";
-      setKpis(ui.kpis, [
-        { label: "Nigeria, " + state.year, value: fmt(now), note: info.label.toLowerCase(), tone: "amber" },
-        { label: "Change since " + years[0], value: delta == null ? "–" : (delta >= 0 ? "+" : "") + delta.toFixed(1) + unit, note: "national, " + (state.sector === "All" ? "all areas" : state.sector.toLowerCase()) },
-        { label: "Urban–rural gap", value: urban != null && rural != null ? (urban - rural).toFixed(1) + unit : "–", note: "urban " + fmt(urban) + " vs rural " + fmt(rural) },
-        { label: "Highest / lowest zone", value: zvals.length ? fmt(zvals[0][1]) + " / " + fmt(zvals[zvals.length - 1][1]) : "–", note: zvals.length ? zvals[0][0] + " / " + zvals[zvals.length - 1][0] : "" }
-      ]);
-    }
-    update();
-  }
-
-  /* =====================================================================
      4. Fraud & fairness (Sparkov synthetic data)
      ===================================================================== */
   function fraudDashboard(root, d) {
@@ -661,7 +552,7 @@
   }
 
   /* ---------- boot ---------- */
-  var builders = { "ft-mba": ftDashboard, "gras-2025": grasDashboard, "energy-trilemma": energyDashboard, "fraud": fraudDashboard };
+  var builders = { "ft-mba": ftDashboard, "gras-2025": grasDashboard, "fraud": fraudDashboard };
 
   function boot(root) {
     var name = root.getAttribute("data-dashboard");

@@ -3,7 +3,7 @@
 **Live site: [gskakar.github.io](https://gskakar.github.io)**
 
 Portfolio of a data and BI analyst graduating in Computing Science (Specialization) from the University of
-Alberta in December 2026. It holds nine case studies from work and coursework, four of them with an
+Alberta in December 2026. It holds nine case studies from work and coursework, three of them with an
 interactive dashboard that runs in the browser.
 
 ## What's inside
@@ -11,14 +11,14 @@ interactive dashboard that runs in the browser.
 | Section | What you'll find |
 | --- | --- |
 | [Projects](https://gskakar.github.io/projects/) | Nine short case studies (problem, what I did, result), filterable by skill |
-| [Dashboards](https://gskakar.github.io/dashboards/) | FT MBA ranking history, ShanghaiRanking GRAS 2025 benchmark, energy and internet access in Nigeria, fraud and fairness audit |
+| [Dashboards](https://gskakar.github.io/dashboards/) | FT MBA ranking history, ShanghaiRanking GRAS 2025 benchmark, fraud and fairness audit |
 | [Experience](https://gskakar.github.io/experience/) | Roles at the AI Centre for Decision Analytics, University of Alberta research, and Skill-Up Technologies |
 | [Résumé](https://gskakar.github.io/assets/Gurkeerat_Kakar_Resume.pdf) | One-page PDF |
 
 ## Built with
 
 - **Jekyll on GitHub Pages**: a static site; content lives in data files and one Markdown file per project
-- **Chart.js**: the four dashboards and the home-page chart
+- **Chart.js**: the three interactive dashboards (the home-page chart is a static SVG drawn by the data script)
 - **Python** (Pandas, openpyxl): `_scripts/build_dashboard_data.py` turns the source workbooks into the small
   aggregated JSON files in `assets/data/`
 - **IBM Plex** type, plain HTML, CSS, and JavaScript with no front-end framework
@@ -52,8 +52,7 @@ python _scripts/build_dashboard_data.py
 ## Data and privacy
 
 Only public or synthetic data is published, and only in aggregated form: public FT and ShanghaiRanking
-tables, unweighted household shares from the Nigeria General Household Survey-Panel (groups under 30
-households hidden), and synthetic Sparkov transactions. Internal researcher, faculty, and company data stays
+tables and synthetic Sparkov transactions. Internal researcher, faculty, and company data stays
 private.
 
 ## Contact

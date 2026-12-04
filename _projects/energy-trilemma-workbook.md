@@ -11,7 +11,6 @@ role: Research Assistant
 team: Research team led by Dr. Ikechukwu (Ike) Nwaka
 period: Sep 2025 – Dec 2026
 tools: [RStudio, Python, Pandas, Tableau, Excel]
-dashboard: energy-trilemma
 metrics:
   - value: "24.6K"
     label: household records harmonized
@@ -40,3 +39,8 @@ questionnaires.
 - **Internet access rose about sevenfold**, from 4% to 28% of households. Phones reached nearly 9 in 10 homes.
 - **Electricity stayed near 50%** nationally. In 2022, 81% of urban households had it, against 38% of rural ones.
 - **The rural north is furthest behind**: only 20% of rural households in the North East and 23% in the North West had electricity in 2022.
+
+## Dashboards
+
+The interactive Tableau dashboards for this research are a work in progress. I'll publish them here once the
+research is complete.

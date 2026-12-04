@@ -4,8 +4,10 @@ Builds the small, aggregated JSON files behind the interactive dashboards on the
 Only public or synthetic data is exported, and only in aggregated form:
   - FT Global MBA ranking history (public FT tables)            -> assets/data/ft-mba.json
   - ShanghaiRanking GRAS 2025 subject tables (public)            -> assets/data/gras-2025.json
-  - Nigeria GHS-Panel household survey (aggregated, n >= 30)     -> assets/data/energy-trilemma.json
   - Sparkov synthetic credit-card transactions (aggregated)      -> assets/data/fraud.json
+Also draws the static home-page chart (includes/hero-chart.html) from the FT data.
+
+The Nigeria GHS-Panel research data is deliberately not exported while that research is ongoing.
 
 Run from the repository root:  python _scripts/build_dashboard_data.py
 Source folders default to ~/Downloads; override with SRC=<folder>.
@@ -134,60 +136,6 @@ def build_gras():
     })
 
 
-# ---------------------------------------------------------------- Energy trilemma (Nigeria GHS-Panel)
-def build_energy():
-    df = pd.read_csv(SRC / "Research_Files/Tableau_Energy_Trilemma.csv")
-    ind = {  # column: (label, kind, pillar)
-        "Has Electricity": ("Electricity access", "pct", "Security"),
-        "Daily Electricity Hours": ("Daily hours of supply", "num", "Security"),
-        "Outages Per Week": ("Outages per week", "num", "Security"),
-        "Uses Generator": ("Uses a generator", "pct", "Security"),
-        # Energy-poverty, energy-burden and clean-cooking measures are left out on purpose: the research
-        # team has since revised those definitions (Alkire-Foster index, WHO cooking definition).
-        "Appliance Count": ("Appliances owned", "num", "Security"),
-        "Mobile Phone": ("Owns a mobile phone", "pct", "Digital"),
-        "Internet Access": ("Internet access", "pct", "Digital"),
-        "4G Available": ("4G network available", "pct", "Digital"),
-    }
-    ind = {k: v for k, v in ind.items() if k in df.columns}
-    years = sorted(int(y) for y in df["Year"].dropna().unique())
-    zones = ["North Central", "North East", "North West", "South East", "South South", "South West"]
-    MIN_N = 30
-
-    def agg(sub):
-        out = {}
-        for col, (_, kind, _) in ind.items():
-            s = pd.to_numeric(sub[col], errors="coerce").dropna()
-            if len(s) < MIN_N:
-                out[col] = None
-            elif kind == "pctmed":
-                out[col] = round(float(s.median()) * 100, 1)
-            elif kind == "pct":
-                out[col] = round(float(s.mean()) * 100, 1)
-            else:
-                out[col] = round(float(s.mean()), 2)
-        out["n"] = int(len(sub))
-        return out
-
-    cells = {}
-    for y in years:
-        for z in ["All"] + zones:
-            for sec in ["All", "Urban", "Rural"]:
-                sub = df[df["Year"] == y]
-                if z != "All":
-                    sub = sub[sub["Zone"] == z]
-                if sec != "All":
-                    sub = sub[sub["Sector"] == sec]
-                cells[f"{y}|{z}|{sec}"] = agg(sub)
-    save("energy-trilemma.json", {
-        "source": "Nigeria General Household Survey-Panel (World Bank LSMS), waves 2010-2022; cleaned extract by Gurkeerat Kakar. "
-                  "Unweighted household means; cells with fewer than 30 households are hidden.",
-        "years": years, "zones": zones,
-        "indicators": [{"key": k, "label": v[0], "kind": v[1], "pillar": v[2]} for k, v in ind.items()],
-        "cells": cells,
-    })
-
-
 # ---------------------------------------------------------------- Fraud (Sparkov synthetic data)
 def build_fraud():
     root = SRC / "491/project/cleaned_data_files"
@@ -232,48 +180,47 @@ def build_fraud():
 
 # ---------------------------------------------------------------- Home-page chart (static SVG)
 def build_hero_chart():
-    """Writes includes/hero-chart.html from the energy data: national averages, three indicators."""
-    e = json.loads((OUT / "energy-trilemma.json").read_text(encoding="utf-8"))
-    years = e["years"]
-    series = [  # (column, label, colour, emphasis)
-        ("Mobile Phone", "Mobile phone", "#76b7b2", False),
-        ("Has Electricity", "Electricity", "#4e79a7", False),
-        ("Internet Access", "Internet", "#e15759", True),
+    """Writes includes/hero-chart.html from the FT data: schools in the top 100 by region, 2001-2026."""
+    d = json.loads((OUT / "ft-mba.json").read_text(encoding="utf-8"))
+    start = d["years"].index(2001)  # the FT ranked 50 schools in 1999 and 75 in 2000; 100 from 2001
+    years = d["years"][start:]
+    series = [  # (region, label, colour, emphasis)
+        ("Europe", "Europe excl. UK", "#76b7b2", False),
+        ("Asia", "Asia", "#4e79a7", False),
+        ("USA", "United States", "#e15759", True),
     ]
-    W, H, L, R, T, B, YMAX = 560, 300, 38, 372, 14, 262, 100
+    vals = {k: d["regionCounts"][k][start:] for k, *_ in series}
+    W, H, L, R, T, B, YMAX = 560, 300, 38, 400, 14, 262, 60
     x = lambda yr: L + (yr - years[0]) / (years[-1] - years[0]) * (R - L)
     y = lambda v: B - v / YMAX * (B - T)
     out = [f'<svg class="hero-svg" viewBox="0 0 {W} {H + 26}" role="img" aria-labelledby="hc-title hc-desc">',
-           '<title id="hc-title">Share of Nigerian households with a mobile phone, electricity, and internet access, 2010 to 2022</title>']
-    first = {k: e["cells"][f"{years[0]}|All|All"][k] for k, *_ in series}
-    last = {k: e["cells"][f"{years[-1]}|All|All"][k] for k, *_ in series}
+           f'<title id="hc-title">Schools in the FT Global MBA top 100 by region, {years[0]} to {years[-1]}</title>']
     out.append('<desc id="hc-desc">' + "; ".join(
-        f"{lab}: {first[k]:.0f}% in {years[0]}, {last[k]:.0f}% in {years[-1]}" for k, lab, *_ in series) + ".</desc>")
-    for g in range(0, YMAX + 1, 25):
+        f"{lab}: {vals[k][0]:.0f} schools in {years[0]}, {vals[k][-1]:.0f} in {years[-1]}" for k, lab, *_ in series)
+        + f". United States peak: {max(vals['USA']):.0f} schools in {years[vals['USA'].index(max(vals['USA']))]}.</desc>")
+    for g in range(0, YMAX + 1, 20):
         out.append(f'<line class="grid" x1="{L}" x2="{R}" y1="{y(g):.1f}" y2="{y(g):.1f}"/>')
-        out.append(f'<text class="axis" x="{L - 6}" y="{y(g) + 4:.1f}" text-anchor="end">{g}{"%" if g == YMAX else ""}</text>')
-    for yr in years:
+        out.append(f'<text class="axis" x="{L - 6}" y="{y(g) + 4:.1f}" text-anchor="end">{g}</text>')
+    for yr in years[::5]:
         out.append(f'<text class="axis" x="{x(yr):.1f}" y="{B + 20}" text-anchor="middle">{yr}</text>')
     for i, (k, lab, col, hot) in enumerate(series):
-        pts = [(x(yr), y(e["cells"][f"{yr}|All|All"][k])) for yr in years]
-        d = "M" + " L".join(f"{px:.1f},{py:.1f}" for px, py in pts)
+        pts = [(x(yr), y(v)) for yr, v in zip(years, vals[k])]
+        path = "M" + " L".join(f"{px:.1f},{py:.1f}" for px, py in pts)
         cls = "line line--hot" if hot else "line"
-        out.append(f'<path class="{cls}" style="--i:{i}" d="{d}" stroke="{col}" pathLength="1"/>')
+        out.append(f'<path class="{cls}" style="--i:{i}" d="{path}" stroke="{col}" pathLength="1"/>')
         ex, ey = pts[-1]
         out.append(f'<circle class="dot" style="--i:{i}" cx="{ex:.1f}" cy="{ey:.1f}" r="3.5" fill="{col}"/>')
         out.append(f'<text class="end-label" style="--i:{i}" x="{ex + 9:.1f}" y="{ey + 4:.1f}" fill="{col}">'
-                   f'{lab} <tspan class="end-value">{last[k]:.0f}%</tspan></text>')
+                   f'{lab} <tspan class="end-value">{vals[k][-1]:.0f}</tspan></text>')
     out.append("</svg>")
-    path = Path("includes/hero-chart.html")
-    path.write_text("\n".join(out) + "\n", encoding="utf-8")
-    print(f"wrote {path}")
-
+    target = Path("includes/hero-chart.html")
+    target.write_text("\n".join(out) + "\n", encoding="utf-8")
+    print(f"wrote {target}")
 
 if __name__ == "__main__":
     import sys
     if "--chart-only" not in sys.argv:
         build_ft()
         build_gras()
-        build_energy()
         build_fraud()
     build_hero_chart()
