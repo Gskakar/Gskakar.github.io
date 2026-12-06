@@ -1,7 +1,7 @@
 ---
 title: Financial Times Global MBA Ranking Analysis
 tagline: 28 years of FT rankings, decoded to find the levers ASB controls.
-takeaway: "The average rank of Canada's top four schools fell from about 27th in 2003 to 83.5th in 2026. ASB was last ranked in 2015."
+takeaway: "The average rank of Canada's top four schools slid from about 27 in 2003 to 83.5 in 2026. ASB was last ranked in 2015."
 order: 2
 featured: true
 kind: work
