@@ -1235,6 +1235,7 @@ main.wrap {
 }
 
 .avatar {
+  flex: none; /* keep the photo full size when the kicker is long */
   width: 64px;
   height: 64px;
   border-radius: 50%;
