@@ -9,7 +9,7 @@ category: BI & Dashboards
 context: University of Alberta · SSHRC-funded research
 role: Research Assistant
 team: Research team led by Dr. Ikechukwu (Ike) Nwaka
-period: Sep 2025 – Dec 2026
+period: Sep 2025 to Dec 2026
 tools: [RStudio, Python, Pandas, Tableau, Excel]
 metrics:
   - value: "24.6K"

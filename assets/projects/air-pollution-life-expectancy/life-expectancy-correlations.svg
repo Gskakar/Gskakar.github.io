@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="Helvetica, Arial, sans-serif" font-size="15">
+<title>Correlation with life expectancy, 2,987 country-years</title>
+<rect width="760" height="300" fill="#ffffff"/>
+<text x="24" y="32" font-size="17" font-weight="700" fill="#1f2328">Correlation with life expectancy, 2,987 country-years</text>
+<line x1="372.9" x2="372.9" y1="50" y2="260" stroke="#e3e1db"/>
+<text x="372.9" y="282" text-anchor="middle" font-size="13" fill="#646a71">−0.5</text>
+<line x1="478.6" x2="478.6" y1="50" y2="260" stroke="#e3e1db"/>
+<text x="478.6" y="282" text-anchor="middle" font-size="13" fill="#646a71">0.0</text>
+<line x1="584.3" x2="584.3" y1="50" y2="260" stroke="#e3e1db"/>
+<text x="584.3" y="282" text-anchor="middle" font-size="13" fill="#646a71">0.5</text>
+<line x1="690.0" x2="690.0" y1="50" y2="260" stroke="#e3e1db"/>
+<text x="690.0" y="282" text-anchor="middle" font-size="13" fill="#646a71">1.0</text>
+<line x1="478.6" x2="478.6" y1="50" y2="260" stroke="#646a71" stroke-width="1.2"/>
+<text x="306" y="78.0" text-anchor="end" fill="#1f2328">Health spending per person (log)</text>
+<rect x="478.6" y="63.0" width="177.6" height="20" rx="2" fill="#4e79a7"/>
+<text x="664.2" y="78.0" font-weight="700" fill="#1f2328">0.84</text>
+<text x="306" y="112.0" text-anchor="end" fill="#1f2328">GDP per person (log)</text>
+<rect x="478.6" y="97.0" width="175.5" height="20" rx="2" fill="#4e79a7"/>
+<text x="662.1" y="112.0" font-weight="700" fill="#1f2328">0.83</text>
+<text x="306" y="146.0" text-anchor="end" fill="#1f2328">Urban population share</text>
+<rect x="478.6" y="131.0" width="143.8" height="20" rx="2" fill="#4e79a7"/>
+<text x="630.3" y="146.0" font-weight="700" fill="#1f2328">0.68</text>
+<text x="306" y="180.0" text-anchor="end" fill="#1f2328">Manufacturing share of GDP</text>
+<rect x="478.6" y="165.0" width="20.7" height="20" rx="2" fill="#bab0ac"/>
+<text x="507.3" y="180.0" font-weight="700" fill="#1f2328">0.10</text>
+<text x="306" y="214.0" text-anchor="end" fill="#1f2328">Population (log)</text>
+<rect x="468.4" y="199.0" width="10.1" height="20" rx="2" fill="#bab0ac"/>
+<text x="460.4" y="214.0" text-anchor="end" font-weight="700" fill="#1f2328">−0.05</text>
+<text x="306" y="248.0" text-anchor="end" fill="#1f2328">PM2.5 exposure (log)</text>
+<rect x="379.2" y="233.0" width="99.4" height="20" rx="2" fill="#e15759"/>
+<text x="371.2" y="248.0" text-anchor="end" font-weight="700" fill="#1f2328">−0.47</text>
+</svg>

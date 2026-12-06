@@ -8,7 +8,7 @@ kind: work
 category: BI & Dashboards
 context: Skill-Up Technologies · Internship
 role: Data / Business Analyst Intern
-period: Feb – Jul 2025
+period: Feb to Jul 2025
 tools: [Power BI, DAX, MySQL, SharePoint, Excel]
 metrics:
   - value: "~20%"

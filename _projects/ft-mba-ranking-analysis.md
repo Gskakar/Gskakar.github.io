@@ -1,7 +1,7 @@
 ---
 title: Financial Times Global MBA Ranking Analysis
 tagline: 28 years of FT rankings, decoded to find the levers ASB controls.
-takeaway: Canada's top four schools averaged about #27 in 2003 but about #84 in 2026; ASB was last ranked in 2015.
+takeaway: "The average rank of Canada's top four schools fell from about 27th in 2003 to 83.5th in 2026. ASB was last ranked in 2015."
 order: 2
 featured: true
 kind: work
@@ -9,7 +9,7 @@ category: BI & Dashboards
 context: AI4DA · Internship
 role: Dashboard Development Intern
 period: 2026
-tools: [Excel, Pivot Tables, XLOOKUP, Python, Web scraping, Z-scores]
+tools: [Excel, XLOOKUP, Python, Pandas, Web scraping, Fuzzy matching, Web of Science]
 dashboard: ft-mba
 metrics:
   - value: "28"
@@ -36,10 +36,10 @@ know how ASB compares with Canadian peers and which levers it controls.
 
 ## What I did
 
-- **Compiled every FT table from 1999 to 2026** and tagged schools by region and methodology era.
-- **Recomputed ASB's school-reported indicators** with XLOOKUP and Pivot Tables, benchmarked against peers.
-- **Built what-if models** of which improvements would move ASB's rank.
+- **Compiled every FT table from 1999 to 2026** (2,727 records), tagged by region and methodology era, and recomputed ASB's school-reported indicators in Excel against its Canadian peers.
+- **Rebuilt the FT research rank in Python** from Web of Science papers and faculty lists. The formula reproduced the FT's published order of the five Canadian schools.
+- **Built an interactive what-if calculator** showing which papers, hires, and indicator changes would move ASB past each peer.
 
 ## Result
 
-A clear view of where ASB stands and a shortlist of criteria it can influence, presented to leadership.
+A clear view of the 44% of the ranking ASB can measure, how it compares with peers there, and concrete targets, presented to leadership in November 2026.

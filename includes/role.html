@@ -2,7 +2,7 @@
 <article class="role" id="{{ job.org | slugify }}">
   <div class="role-head">
     <h3>{{ job.role }}</h3>
-    <span class="meta">{{ job.start }}{% if job.end != "" %} – {{ job.end }}{% endif %}</span>
+    <span class="meta">{{ job.start }}{% if job.end != "" %} to {{ job.end }}{% endif %}</span>
   </div>
   <p class="role-org">{{ job.org }} · {{ job.location }}</p>
   <p>{{ job.summary }}</p>

@@ -17,7 +17,7 @@ category: BI & Dashboards      # BI & Dashboards | Data Science & Analytics | So
 context: Company or course · Internship / Course project
 role: Your role
 team: Solo / Team of 4
-period: Jan 2026 – Apr 2026
+period: Jan 2026 to Apr 2026
 tools: [Power BI, DAX, SQL, Excel]
 
 metrics:                       # 1–3 headline numbers. Keep them honest.
