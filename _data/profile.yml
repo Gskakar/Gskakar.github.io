@@ -62,7 +62,7 @@ skills:
   - group: BI & visualization
     proof: Built Power BI and Tableau dashboards for managers and researchers.
     link: /projects/energy-trilemma-workbook/
-    items: [Power BI & DAX, Tableau, "Excel (XLOOKUP, Pivot Tables)", KPI design, Matplotlib & Plotly, Data storytelling]
+    items: [Power BI & DAX, Tableau, "Excel (XLOOKUP, Power Query)", KPI design, Matplotlib, Data storytelling]
   - group: Data engineering & quality
     proof: Automated reporting and validated every figure against source records.
     link: /projects/skillup-engagement-dashboard/

@@ -90,7 +90,7 @@ never leave your computer.
 
 - **Indentation matters.** Use spaces, never tabs, and match the lines around it.
 - If a value contains a colon followed by a space (`Role: thing`), wrap it in quotes: `"Role: thing"`.
-- In `[a, b, c]` lists, wrap any item that contains a comma in quotes: `["Excel (XLOOKUP, Pivot Tables)", SQL]`.
+- In `[a, b, c]` lists, wrap any item that contains a comma in quotes: `["Excel (XLOOKUP, Power Query)", SQL]`.
 
 ## 6. Publish
 
