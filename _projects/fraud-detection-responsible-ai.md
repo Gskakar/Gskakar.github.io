@@ -1,7 +1,7 @@
 ---
 title: Credit Card Fraud Detection & Responsible AI
 tagline: "XGBoost model on 3.48M transactions that caught 91% of fraud at 66% precision, with a bias audit."
-takeaway: At the cost-optimal threshold the XGBoost model caught 91% of fraud, and the bias audit found age, not gender, drives fraud risk.
+takeaway: At its best cut-off, the XGBoost model caught 91% of fraud, and the bias audit found age, not gender, drives fraud risk.
 order: 5
 featured: true
 kind: course
@@ -36,8 +36,8 @@ trains on personal data and can quietly treat some groups worse.
 
 ## What I did
 
-- **Led the data work**: sourced the raw data and built the cleaning pipeline that strips personal identifiers (SSN, names, address, account numbers) and derives age and transaction time across 3.48M rows.
-- **Wrote the fairness and bias check**: fraud rates and representation across 12 groups (age × gender × urban/rural), with proposed mitigation strategies.
+- **Led the data work**: sourced the raw data and built the cleaning pipeline that strips personal identifiers (SSN, names, address, account numbers) and works out age and transaction time across 3.48M rows.
+- **Wrote the fairness and bias check**: fraud rates and representation across 12 groups (age × gender × urban/rural), with suggested fixes.
 
 ## Result
 
@@ -46,4 +46,4 @@ Weighting a missed fraud as ten times as costly as a false alarm, the best XGBoo
 fraud at 66% precision**. The model now runs behind a public web demo.
 
 The audit found gender barely matters (0.53% vs 0.57%), but adults over 50 face about twice the fraud rate
-of 25–50-year-olds, and 95% of transactions are urban, so rural customers need separate validation.
+of 25-50-year-olds, and 95% of transactions are urban, so rural customers need separate validation.

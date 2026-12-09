@@ -20,7 +20,7 @@ team: Solo / Team of 4
 period: Jan 2026 to Apr 2026
 tools: [Power BI, DAX, SQL, Excel]
 
-metrics:                       # 1–3 headline numbers. Keep them honest.
+metrics:                       # 1-3 headline numbers. Keep them honest.
   - value: "25%"
     label: faster monthly reporting
 

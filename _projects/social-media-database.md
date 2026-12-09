@@ -1,7 +1,7 @@
 ---
 title: Social Platform on SQLite, Review Analytics on MongoDB
 tagline: "A secured 7-table SQLite social app, then MongoDB analytics on product reviews."
-takeaway: I set up the project and secured its data layer, with a 7-table schema, enforced foreign keys, and parameterized queries throughout.
+takeaway: I set up the project and secured its database, with a 7-table schema, enforced foreign keys, and parameterized queries throughout.
 order: 8
 featured: false
 kind: course
@@ -32,7 +32,7 @@ document database.
 ## What I did
 
 - **Set up the project and repository**, and owned database connectivity and error handling for phase one.
-- **Secured the data layer**: foreign keys enforced across a 7-table schema, parameterized queries for all user input, and input validation.
+- **Secured the database**: foreign keys enforced across a 7-table schema, parameterized queries for all user input, and input validation.
 - **Built the test database** used for final testing, including SQL-injection, duplicate, and edge-case checks.
 
 ## Phase two (team)

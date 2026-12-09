@@ -34,4 +34,4 @@ or where repair work piles up.
 
 - **Validated and modelled the multi-table data** in Excel and Python (Pandas, NumPy), then joined it in Tableau.
 - **Built linked dashboards**: a revenue table by store that filters a revenue-by-instrument chart, a repairs breakdown, and a customer map.
-- **Turned each view into an operating recommendation** on resourcing, stocking parts, and marketing.
+- **Turned each view into a practical recommendation** on staffing, stocking parts, and marketing.

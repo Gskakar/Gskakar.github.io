@@ -39,7 +39,7 @@ highlights:
     count: 24.6
     decimals: 1
     suffix: "K"
-    label: Household survey records cleaned and harmonized across five waves, 2010–2022.
+    label: Household survey records cleaned and combined across five waves, 2010-2022.
     link: /projects/energy-trilemma-workbook/
   - value: "28 years"
     count: 28
@@ -62,7 +62,7 @@ skills:
   - group: BI & visualization
     proof: Built Power BI and Tableau dashboards for managers and researchers.
     link: /projects/energy-trilemma-workbook/
-    items: [Power BI & DAX, Tableau, "Excel (XLOOKUP, Power Query)", KPI design, Matplotlib, Data storytelling]
+    items: [Power BI & DAX, Tableau, "Excel (XLOOKUP, Power Query)", KPI design, Matplotlib, Presenting results]
   - group: Data engineering & quality
     proof: Automated reporting and validated every figure against source records.
     link: /projects/skillup-engagement-dashboard/
@@ -76,7 +76,7 @@ dashboards:
     title: ShanghaiRanking subjects, 2025
   - id: ft-mba
     project: ft-mba-ranking-analysis
-    title: FT MBA ranking, 1999–2026
+    title: FT MBA ranking, 1999-2026
   - id: fraud
     project: fraud-detection-responsible-ai
     title: Fraud & fairness audit

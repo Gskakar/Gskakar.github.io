@@ -13,7 +13,7 @@
   start: Apr 2026
   end: Nov 2026
   location: Edmonton, AB
-  summary: Decoded the research scoring of ShanghaiRanking and the FT MBA ranking, and built what-if dashboards for School of Business leadership.
+  summary: Worked out how ShanghaiRanking and the FT MBA ranking score research, and built what-if dashboards for School of Business leadership.
   highlights:
     - "Built a Python pipeline that **reproduced ShanghaiRanking's published publication scores exactly**."
     - "Modelled **what-if scenarios** and presented them to School of Business leadership."
@@ -36,13 +36,13 @@
   location: Edmonton, AB
   summary: SSHRC-funded research on energy and internet access, using household survey waves from 2010 to 2022.
   highlights:
-    - "Cleaned and harmonized **24.6K household records** across 5 survey waves in RStudio and Python."
-    - "Built **Tableau dashboards** that show senior researchers trends and anomalies at a glance."
+    - "Cleaned and combined **24.6K household records** from 5 survey waves in RStudio and Python."
+    - "Built **Tableau dashboards** so senior researchers can spot trends and unusual values quickly."
     - "Kept documentation current for a **global research team**; supported Canvas LMS and exams."
   skills: [RStudio, Python, Tableau, Power BI, Data documentation]
   metrics:
     - value: "24.6K"
-      label: records harmonized
+      label: records cleaned
   projects: [energy-trilemma-workbook]
   links: []
 
@@ -55,7 +55,7 @@
   summary: Turned MySQL data into automated Power BI KPI reporting for the management of an ed-tech platform.
   highlights:
     - "Automated **MySQL → Power BI** reporting with a DAX data model; no more manual prep."
-    - "Engagement insights supported **about 20% more user interaction**."
+    - "My engagement analysis supported **about 20% more user interaction**."
     - "Defined retention KPIs and **validated figures against SharePoint** records."
   skills: [Power BI, DAX, MySQL, SQL, KPI design, SharePoint]
   metrics:

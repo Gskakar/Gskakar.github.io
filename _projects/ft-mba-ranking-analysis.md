@@ -32,7 +32,7 @@ note: Charts and dashboard use the FT's public ranking tables only. The School's
 ## Problem
 
 The FT ranking scores 21 criteria, and more than half of the weight comes from an alumni survey. Leadership
-wanted to see how the School compares with Canadian peers and which levers it controls.
+wanted to see how the School compares with Canadian peers and which areas it can improve.
 
 ## What I did
 

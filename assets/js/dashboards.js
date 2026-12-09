@@ -35,7 +35,7 @@
     return "rgba(" + (n >> 16) + "," + ((n >> 8) & 255) + "," + (n & 255) + "," + a + ")";
   }
   var fmtInt = new Intl.NumberFormat("en-CA");
-  function pct(v, d) { return v == null ? "–" : v.toFixed(d == null ? 1 : d) + "%"; }
+  function pct(v, d) { return v == null ? "-" : v.toFixed(d == null ? 1 : d) + "%"; }
 
   /* Vertical marker lines on a linear x axis: options.plugins.markers = { lines: [{x, label, color, dash}] } */
   Chart.register({
@@ -165,7 +165,7 @@
      ===================================================================== */
   function ftDashboard(root, d) {
     var ui = shell(root, {
-      title: "FT Global MBA Ranking: Canada, 1999–2026",
+      title: "FT Global MBA Ranking: Canada, 1999-2026",
       desc: "Canadian schools in the FT top 100, and where the top 100 come from.",
       source: d.source
     });
@@ -271,7 +271,7 @@
       var focusYears = Object.keys(d.canada[state.focus]).length;
       setKpis(ui.kpis, [
         { label: "Canadian schools in top 100", value: String(d.regionCounts.Canada[yi] != null ? d.regionCounts.Canada[yi] : ranked.length), note: "in " + state.year },
-        { label: "Top Canadian school", value: ranked.length ? "#" + ranked[0][1] : "–", note: ranked.length ? ranked[0][0] : "No Canadian school ranked" },
+        { label: "Top Canadian school", value: ranked.length ? "#" + ranked[0][1] : "-", note: ranked.length ? ranked[0][0] : "No Canadian school ranked" },
         { label: state.focus, value: focusRank ? "#" + focusRank : "Not ranked", note: "ranked in " + focusYears + " of " + years.length + " years", tone: "amber" },
         { label: "Canada vs USA (top-4 avg rank)", value: (d.top4AvgRank.Canada[yi] || 0).toFixed(1) + " vs " + (d.top4AvgRank.USA[yi] || 0).toFixed(1), note: "lower is better" }
       ]);
@@ -378,7 +378,7 @@
       if (key === "__top50") return { label: "Median of world top 50", scores: medianProfile(list().filter(function (r) { return r.rankLo <= 50; })) };
       if (key === "__canada") return { label: "Median of Canadian institutions", scores: medianProfile(list().filter(function (r) { return r.country === "Canada"; })) };
       var o = find(key);
-      return o ? { label: o.name, scores: o.scores } : { label: "–", scores: [] };
+      return o ? { label: o.name, scores: o.scores } : { label: "-", scores: [] };
     }
 
     function percentile(i, v) {
@@ -425,7 +425,7 @@
       var tb = el("tbody");
       ca.forEach(function (r) {
         var tr = el("tr", { class: r.name === f.name ? "is-hl" : "", tabindex: "0" },
-          [el("td", { text: r.rank }), el("td", { text: r.name })].concat(r.scores.map(function (s) { return el("td", { class: "num", text: s == null ? "–" : s.toFixed(1) }); })));
+          [el("td", { text: r.rank }), el("td", { text: r.name })].concat(r.scores.map(function (s) { return el("td", { class: "num", text: s == null ? "-" : s.toFixed(1) }); })));
         var pick = function () { state.focus = r.name; autoFocus = false; focusSel.value = r.name; update(); };
         tr.addEventListener("click", pick);
         tr.addEventListener("keydown", function (e) { if (e.key === "Enter") pick(); });

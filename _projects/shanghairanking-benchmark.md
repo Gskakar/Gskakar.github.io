@@ -28,7 +28,7 @@ note: The dashboard uses ShanghaiRanking's public 2025 tables. Internal research
 ## Problem
 
 ShanghaiRanking publishes its indicators and weights. Leadership wanted to see how they combine in three
-business subjects and which levers matter most.
+business subjects and which ones matter most.
 
 ## What I did
 
@@ -38,4 +38,4 @@ business subjects and which levers matter most.
 
 ## Result
 
-A validated, repeatable pipeline and chart suite, presented to School of Business leadership.
+A tested, reusable pipeline and set of charts, presented to School of Business leadership.

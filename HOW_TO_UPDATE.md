@@ -51,7 +51,7 @@ is simply not shown on the site. To add one, paste the link between the quotes.
 ---
 
 **Writing rule:** keep it short. A tagline of 12 words or fewer, a one-line `takeaway`, and a case study of
-Problem (1–2 sentences), What I did (max 3 bullets), and Result (1 line).
+Problem (1-2 sentences), What I did (max 3 bullets), and Result (1 line).
 
 ## 2. Add a new project (e.g. from LinkedIn)
 

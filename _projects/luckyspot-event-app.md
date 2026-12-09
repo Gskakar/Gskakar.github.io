@@ -15,7 +15,7 @@ metrics:
   - value: "3"
     label: user roles (entrant, organizer, admin)
   - value: "2"
-    label: user stories I delivered end to end
+    label: user stories I built from start to finish
 links:
   - label: GitHub repository
     type: repo

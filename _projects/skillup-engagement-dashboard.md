@@ -24,7 +24,7 @@ note: Built on confidential company data, so the report isn't public.
 
 ## Problem
 
-Reports were assembled by hand every cycle, and figures didn't always match across systems.
+Reports were put together by hand every cycle, and figures didn't always match across systems.
 
 ## What I did
 
@@ -34,4 +34,4 @@ Reports were assembled by hand every cycle, and figures didn't always match acro
 
 ## Result
 
-Automated reporting, and insights that supported **about 20% more user interaction**.
+Reporting became automatic, and the analysis supported **about 20% more user interaction**.

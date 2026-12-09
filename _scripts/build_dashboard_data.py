@@ -39,7 +39,7 @@ def ft_file(name):
 def save(name, obj):
     path = OUT / name
     text = json.dumps(obj, separators=(",", ":"), ensure_ascii=False)
-    text = text.replace(" \u2014 ", ": ").replace("\u2014", "-")  # no em dashes on the site (FT school names use them)
+    text = text.replace(" — ", " - ").replace(" – ", " - ").replace("—", "-").replace("–", "-")  # hyphens only on the site
     path.write_text(text, encoding="utf-8")
     print(f"wrote {path} ({path.stat().st_size / 1024:.0f} KB)")
 
