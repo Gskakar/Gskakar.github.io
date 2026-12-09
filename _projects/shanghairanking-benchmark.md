@@ -1,5 +1,5 @@
 ---
-title: ShanghaiRanking Benchmark for the Alberta School of Business
+title: ShanghaiRanking Business Subjects Benchmark
 tagline: Rebuilt a global ranking formula and modelled how to climb it.
 takeaway: My pipeline reproduced ShanghaiRanking's published publication scores exactly, so leadership can trust the what-ifs built on them.
 order: 1
@@ -27,14 +27,14 @@ note: The dashboard uses ShanghaiRanking's public 2025 tables. Internal research
 
 ## Problem
 
-ShanghaiRanking only partly discloses its formula. The School of Business needed to know why it ranks
-where it does, and what would move it up.
+ShanghaiRanking publishes its indicators and weights. Leadership wanted to see how they combine in three
+business subjects and which levers matter most.
 
 ## What I did
 
 - **Scraped** the rankings and **matched** Web of Science papers to researchers with Python and fuzzy matching.
-- **Rebuilt the formula** and estimated the undisclosed Editor indicator by bounding its values.
-- **Modelled what-ifs:** the growth needed to reach the world top 50 and the top Canadian school, and what one Q1 paper is worth next to one TOP paper.
+- **Rebuilt the formula** and estimated the Editor indicator from the published scores by bounding its values.
+- **Modelled what-ifs:** growth scenarios against world and national benchmarks, and what one Q1 paper is worth next to one TOP paper.
 
 ## Result
 

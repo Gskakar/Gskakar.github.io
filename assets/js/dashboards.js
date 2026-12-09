@@ -169,8 +169,11 @@
       desc: "Canadian schools in the FT top 100, and where the top 100 come from.",
       source: d.source
     });
-    var years = d.years, schools = Object.keys(d.canada);
-    var state = { year: years[years.length - 1], focus: "Alberta School of Business", region: "All", query: "" };
+    var years = d.years, schools = Object.keys(d.canada), latest = years[years.length - 1];
+    // Default highlight: the top-ranked Canadian school in the latest year.
+    var topCanadian = schools.filter(function (s) { return d.canada[s][latest] != null; })
+      .sort(function (a, b) { return d.canada[a][latest] - d.canada[b][latest]; })[0] || schools[0];
+    var state = { year: latest, focus: topCanadian, region: "All", query: "" };
 
     range(ui.controls, "Year", years[0], years[years.length - 1], state.year, function (v) { state.year = v; update(); });
     select(ui.controls, "Highlight school", [{ options: schools.map(function (s) { return { value: s, label: s }; }) }], state.focus,
@@ -287,7 +290,9 @@
     });
     var subjects = Object.keys(d.subjects), ind = d.indicators;
     var short = ["Faculty", "Output", "High-quality research", "Impact", "Intl. collaboration"];
-    var state = { subject: "Finance", focus: "University of Alberta", compare: "__band", x: 1, y: 3 };
+    // Default: the world #1 in the subject, compared with the median of the world top 50.
+    var state = { subject: "Finance", focus: d.subjects.Finance[0].name, compare: "__top50", x: 1, y: 3 };
+    var autoFocus = true; // follow each subject's #1 until the visitor picks an institution
 
     function list() { return d.subjects[state.subject]; }
     function find(name) { return list().filter(function (r) { return r.name === name; })[0]; }
@@ -296,10 +301,10 @@
 
     var subjSeg = segmented(ui.controls, "Subject", subjects.map(function (s) { return { value: s, label: s }; }), state.subject, function (v) {
       state.subject = v;
-      if (!find(state.focus)) state.focus = list().filter(function (r) { return r.country === "Canada"; })[0].name;
+      if (autoFocus || !find(state.focus)) { state.focus = list()[0].name; autoFocus = true; }
       fillFocus(); update();
     });
-    var focusSel = select(ui.controls, "Institution", [], state.focus, function (v) { state.focus = v; update(); });
+    var focusSel = select(ui.controls, "Institution", [], state.focus, function (v) { state.focus = v; autoFocus = false; update(); });
     var compareSel = select(ui.controls, "Compare with", [], state.compare, function (v) { state.compare = v; update(); });
 
     function fillFocus() {
@@ -358,7 +363,7 @@
         onClick: function (evt, els) {
           if (!els.length) return;
           var r = chart3.data.datasets[els[0].datasetIndex].data[els[0].index].r;
-          state.focus = r.name; focusSel.value = r.name; update();
+          state.focus = r.name; autoFocus = false; focusSel.value = r.name; update();
         }
       }
     });
@@ -421,7 +426,7 @@
       ca.forEach(function (r) {
         var tr = el("tr", { class: r.name === f.name ? "is-hl" : "", tabindex: "0" },
           [el("td", { text: r.rank }), el("td", { text: r.name })].concat(r.scores.map(function (s) { return el("td", { class: "num", text: s == null ? "–" : s.toFixed(1) }); })));
-        var pick = function () { state.focus = r.name; focusSel.value = r.name; update(); };
+        var pick = function () { state.focus = r.name; autoFocus = false; focusSel.value = r.name; update(); };
         tr.addEventListener("click", pick);
         tr.addEventListener("keydown", function (e) { if (e.key === "Enter") pick(); });
         tb.appendChild(tr);
