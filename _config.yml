@@ -19,6 +19,11 @@ defaults:
       type: projects
     values:
       layout: project
+  # Keep files (PDFs, images) out of the sitemap; only pages are listed.
+  - scope:
+      path: "assets"
+    values:
+      sitemap: false
 
 plugins:
   - jekyll-sitemap
@@ -26,3 +31,4 @@ plugins:
 exclude:
   - HOW_TO_UPDATE.md
   - README.md
+  - includes
