@@ -7,7 +7,7 @@ Only public or synthetic data is exported, and only in aggregated form:
   - Sparkov synthetic credit-card transactions (aggregated)      -> assets/data/fraud.json
 Also draws the static home-page chart (includes/hero-chart.html) from the FT data.
 
-The Nigeria GHS-Panel research data is deliberately not exported while that research is ongoing.
+The household survey research data is deliberately not exported while that research is ongoing.
 
 Run from the repository root:  python _scripts/build_dashboard_data.py
 Source folders default to ~/Downloads; override with SRC=<folder>.

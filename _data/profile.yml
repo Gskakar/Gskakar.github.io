@@ -2,7 +2,7 @@
 # Writing rule: one idea per line, numbers first, max 3 bullets.
 
 name: Gurkeerat Singh Kakar
-headline: Data Analytics · Data Science
+headline: Data & BI Analyst · Data Science
 intro: I've built dashboards, data pipelines, and models that help leadership and research teams make decisions, using Python, SQL, Power BI, and Tableau.
 location: Edmonton, Alberta
 email: gurkeeratkakar@gmail.com
@@ -73,7 +73,7 @@ skills:
 dashboards:
   - id: gras-2025
     project: shanghairanking-benchmark
-    title: GRAS 2025 benchmark
+    title: ShanghaiRanking subjects, 2025
   - id: ft-mba
     project: ft-mba-ranking-analysis
     title: FT MBA ranking, 1999–2026

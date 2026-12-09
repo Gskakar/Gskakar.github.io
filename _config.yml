@@ -1,5 +1,5 @@
 title: Gurkeerat Singh Kakar
-description: Data science & analytics portfolio of Gurkeerat Singh Kakar - BI dashboards, data pipelines, and analysis projects.
+description: Portfolio of Gurkeerat Singh Kakar, Data & BI Analyst with a data science focus. Dashboards, data pipelines, and analysis projects.
 url: "https://gskakar.github.io"
 baseurl: ""
 theme: null
@@ -19,6 +19,9 @@ defaults:
       type: projects
     values:
       layout: project
+
+plugins:
+  - jekyll-sitemap
 
 exclude:
   - HOW_TO_UPDATE.md

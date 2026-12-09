@@ -32,7 +32,7 @@
   org: University of Alberta · Dr. Ikechukwu (Ike) Nwaka
   type: work
   start: Sep 2025
-  end: Dec 2026
+  end: Present
   location: Edmonton, AB
   summary: SSHRC-funded research on energy and internet access, using household survey waves from 2010 to 2022.
   highlights:
@@ -55,7 +55,7 @@
   summary: Turned MySQL data into automated Power BI KPI reporting for the management of an ed-tech platform.
   highlights:
     - "Automated **MySQL → Power BI** reporting with a DAX data model; no more manual prep."
-    - "Engagement insights supported a **~20% increase in user interaction**."
+    - "Engagement insights supported **about 20% more user interaction**."
     - "Defined retention KPIs and **validated figures against SharePoint** records."
   skills: [Power BI, DAX, MySQL, SQL, KPI design, SharePoint]
   metrics:

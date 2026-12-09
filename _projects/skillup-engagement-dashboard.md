@@ -1,7 +1,7 @@
 ---
 title: Learner Engagement & Performance Reporting
 tagline: "Automated MySQL-to-Power BI KPI reporting that supported about 20% more user interaction."
-takeaway: Reporting went from hand-built each cycle to automated, and user interaction rose ~20%.
+takeaway: Reporting went from hand-built each cycle to automated, and user interaction rose about 20%.
 order: 4
 featured: false
 kind: work
@@ -34,4 +34,4 @@ Reports were assembled by hand every cycle, and figures didn't always match acro
 
 ## Result
 
-Automated reporting, and insights that supported a **~20% increase in user interaction**.
+Automated reporting, and insights that supported **about 20% more user interaction**.
