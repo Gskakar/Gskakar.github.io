@@ -1,6 +1,6 @@
 ---
 title: Credit Card Fraud Detection & Responsible AI
-tagline: Fraud model on 3.48M transactions, audited for bias and deployed as a web demo.
+tagline: "XGBoost model on 3.48M transactions that caught 91% of fraud at 66% precision, with a bias audit."
 takeaway: At the cost-optimal threshold the XGBoost model caught 91% of fraud, and the bias audit found age, not gender, drives fraud risk.
 order: 5
 featured: true

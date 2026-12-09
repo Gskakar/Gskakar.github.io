@@ -1,6 +1,6 @@
 ---
 title: Energy and Internet Access in Nigeria
-tagline: Who has electricity and internet, across 12 years of household surveys.
+tagline: "Electricity and internet access across 24.6K household records and five survey waves, 2010–2022."
 takeaway: Internet access rose from 4% to 28% of households (2010–2022) while electricity stayed near 50%. Rural homes in the north lag most.
 order: 3
 featured: true

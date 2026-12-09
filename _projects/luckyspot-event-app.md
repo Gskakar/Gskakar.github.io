@@ -1,6 +1,6 @@
 ---
 title: "LuckySpot: Lottery-Based Event App"
-tagline: Android app for fair, lottery-based event sign-ups.
+tagline: "Android app for lottery-based event sign-ups, built with Firebase by a team of 6."
 takeaway: I built the organizer's poster upload and the filterable entrants list, using a repository and use-case structure the team could test.
 order: 7
 featured: false

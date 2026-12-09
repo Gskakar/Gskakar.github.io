@@ -1,6 +1,6 @@
 ---
 title: Learner Engagement & Performance Reporting
-tagline: Automated MySQL-to-Power BI reporting for an ed-tech platform.
+tagline: "Automated MySQL-to-Power BI KPI reporting that supported about 20% more user interaction."
 takeaway: Reporting went from hand-built each cycle to automated, and user interaction rose ~20%.
 order: 4
 featured: false

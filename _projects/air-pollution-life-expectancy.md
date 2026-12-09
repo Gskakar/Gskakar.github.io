@@ -1,6 +1,6 @@
 ---
 title: Air Pollution and Life Expectancy
-tagline: Panel regression on PM2.5 exposure and life expectancy across countries.
+tagline: "Panel regression on 2,987 country-years linking PM2.5 exposure to life expectancy."
 takeaway: "Doubling PM2.5 exposure is linked to about 0.6 fewer years of life expectancy, even after income and health spending. The effect is about 80% smaller in higher-income countries."
 order: 6
 featured: false

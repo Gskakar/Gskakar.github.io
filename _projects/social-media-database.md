@@ -1,6 +1,6 @@
 ---
 title: Social Platform on SQLite, Review Analytics on MongoDB
-tagline: A Twitter-like app on a relational schema, then product-review analytics in MongoDB.
+tagline: "A secured 7-table SQLite social app, then MongoDB analytics on product reviews."
 takeaway: I set up the project and secured its data layer, with a 7-table schema, enforced foreign keys, and parameterized queries throughout.
 order: 8
 featured: false

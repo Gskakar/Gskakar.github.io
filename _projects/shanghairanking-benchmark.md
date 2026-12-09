@@ -1,6 +1,6 @@
 ---
 title: ShanghaiRanking Business Subjects Benchmark
-tagline: Rebuilt a global ranking formula and modelled how to climb it.
+tagline: "Rebuilt ShanghaiRanking's business subject scores, matching the published Q1 and TOP scores exactly."
 takeaway: My pipeline reproduced ShanghaiRanking's published publication scores exactly, so leadership can trust the what-ifs built on them.
 order: 1
 featured: true

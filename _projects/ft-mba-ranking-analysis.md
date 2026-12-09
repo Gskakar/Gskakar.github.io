@@ -1,6 +1,6 @@
 ---
 title: Financial Times Global MBA Ranking Analysis
-tagline: 28 years of FT rankings, decoded to find the levers a school controls.
+tagline: "28 years of FT MBA rankings compiled, with the research rank rebuilt to match the published order."
 takeaway: "The average rank of Canada's top four schools slid from about 27 in 2003 to 83.5 in 2026, as more European and Asian schools entered the top 100."
 order: 2
 featured: true
