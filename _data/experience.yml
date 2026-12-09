@@ -13,10 +13,10 @@
   start: Apr 2026
   end: Nov 2026
   location: Edmonton, AB
-  summary: Analyzed the ShanghaiRanking and FT global rankings for School of Business leadership.
+  summary: Analyzed two global university rankings and built what-if dashboards for School of Business leadership.
   highlights:
     - "Built a Python pipeline that **reproduced ShanghaiRanking's published publication scores exactly**."
-    - "Modelled **what-if growth targets** and presented them to School of Business leadership."
+    - "Modelled **what-if scenarios** and presented them to School of Business leadership."
     - "Scraped rankings and **matched Web of Science papers** to researchers and faculties."
     - "Rebuilt the **FT research rank** in Python and recomputed FT indicators in Excel against Canadian peers."
   skills: [Python, Pandas, Web scraping, What-if modelling, Excel, Matplotlib, GitHub]
@@ -34,7 +34,7 @@
   start: Sep 2025
   end: Dec 2026
   location: Edmonton, AB
-  summary: Energy and internet-access research on large household survey data.
+  summary: Studying energy and internet access using more than a decade of household survey data.
   highlights:
     - "Cleaned and harmonized **24.6K household records** across 5 survey waves in RStudio and Python."
     - "Built **Tableau dashboards** that show senior researchers trends and anomalies at a glance."
@@ -52,7 +52,7 @@
   start: Feb 2025
   end: Jul 2025
   location: Bellevue, WA (Remote)
-  summary: KPI design and automated Power BI reporting for an ed-tech platform.
+  summary: Designed KPIs and automated Power BI reporting for an ed-tech platform's management team.
   highlights:
     - "Automated **MySQL → Power BI** reporting with a DAX data model; no more manual prep."
     - "Engagement insights supported a **~20% increase in user interaction**."
@@ -72,7 +72,7 @@
   start: May 2024
   end: May 2025
   location: Edmonton, AB
-  summary: Led operations and programming for 9,000+ international students.
+  summary: Led internal operations and programs for an association serving 9,000+ international students.
   highlights:
     - "Revived the **I-Card discount program** and restructured internal teams."
     - "Received the **UASU Global Connection Award**."
@@ -89,7 +89,7 @@
   start: Jan 2025
   end: Oct 2025
   location: Edmonton, AB
-  summary: Outreach and briefing materials for policymakers and media partners.
+  summary: Prepared outreach and briefing materials for policymakers and media partners.
   highlights: []
   skills: [Communications, Stakeholder engagement]
   metrics: []
