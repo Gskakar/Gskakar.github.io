@@ -37,3 +37,7 @@ compared Canadian institutions, using publicly available criteria.
 - **Compiled every FT table from 1999 to 2026** (2,727 records), tagged by region and methodology era, and recomputed certain indicators in Excel.
 - **Rebuilt the FT research rank in Python** from Web of Science papers and faculty lists. The formula reproduced the FT's published order of the five Canadian schools.
 - **Built an interactive what-if calculator** showing how papers, hires, and indicator changes would shift a school's position against each peer.
+
+## Result
+
+A reusable dataset and what-if calculator showing how the FT criteria work and how Canadian schools compare on them, presented to School of Business leadership in November 2026.
