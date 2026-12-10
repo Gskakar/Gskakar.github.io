@@ -40,4 +40,4 @@ compared Canadian institutions, using publicly available criteria.
 
 ## Result
 
-A 28-year ranking history and a what-if calculator showing how the FT criteria work and how Canadian schools compare on them, presented to School of Business leadership in November 2026.
+A 28-year ranking history and a what-if calculator showing how the FT criteria work and how Canadian schools compare on them, presented to School of Business leadership.
