@@ -180,7 +180,7 @@
       function (v) { state.focus = v; update(); });
 
     // Chart 1: Canadian rank history
-    var c1 = card(ui.grid, "Canadian schools in the FT top 100", "Lower is better. Gaps mean the school was not ranked that year. Click legend names to hide schools.", { wide: true, height: 360 });
+    var c1 = card(ui.grid, "Canadian schools in the FT top 100", "Lower is better. Gaps mean the school was not ranked that year.", { wide: true, height: 360 });
     var chart1 = new Chart(c1.canvas, {
       type: "line",
       data: { datasets: [] },
