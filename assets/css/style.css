@@ -1762,3 +1762,317 @@ main.wrap {
     padding-left: 0;
   }
 }
+
+/* ---------- about (two-column intro, facts card, milestones) ---------- */
+.about-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 56px;
+  align-items: start;
+}
+
+.about-top .page-head {
+  margin-bottom: 28px;
+}
+
+.about-top .page-head .kicker {
+  margin-bottom: 10px;
+}
+
+.about-lead {
+  max-width: 600px;
+  font-size: 1.25rem !important;
+  line-height: 1.5;
+  color: var(--ink) !important;
+}
+
+.about-card {
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--white);
+  overflow: hidden;
+}
+
+.about-portrait {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+.facts {
+  margin: 0;
+  padding: 6px 20px 12px;
+}
+
+.facts div {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.facts div:last-child {
+  border-bottom: 0;
+}
+
+.facts dt {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.facts dd {
+  margin: 2px 0 0;
+  font-size: 0.95rem;
+  color: var(--ink);
+  line-height: 1.45;
+}
+
+.milestones {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 24px;
+  position: relative;
+}
+
+.milestones::before {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--rule);
+}
+
+.milestones li {
+  position: relative;
+  margin: 0;
+  padding-top: 30px;
+}
+
+.milestones li::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--paper);
+}
+
+.milestones li.is-next::before {
+  background: var(--paper);
+  border: 2px dashed var(--accent);
+}
+
+.milestone-year {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.milestones p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.about-life {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 48px;
+  align-items: start;
+}
+
+.about-life .about-photos {
+  margin-top: 0;
+}
+
+/* ---------- awards ---------- */
+.award {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+  gap: 48px;
+  align-items: center;
+  padding: 32px;
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--accent);
+  border-radius: 6px;
+  background: var(--white);
+}
+
+.award-text h2 {
+  font-size: 1.6rem;
+  margin: 4px 0 16px;
+}
+
+.award-text p:last-child {
+  margin-bottom: 0;
+}
+
+.award-links a {
+  margin-right: 20px;
+  white-space: nowrap;
+}
+
+.award-photo {
+  margin: 0;
+}
+
+.award-photo a {
+  display: block;
+  cursor: zoom-in;
+}
+
+.award-photo img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.award-photo figcaption {
+  margin-top: 6px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.cert-grid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.cert {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 18px 20px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--white);
+}
+
+.cert h3 {
+  font-size: 1rem;
+  margin-bottom: 4px;
+}
+
+.cert-issuer {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.cert-foot {
+  margin: auto 0 0;
+  padding-top: 14px;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+@media (max-width: 900px) {
+  .about-top,
+  .about-life,
+  .award {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .about-card {
+    max-width: 420px;
+  }
+
+  .milestones {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding-left: 30px;
+  }
+
+  .milestones::before {
+    top: 0;
+    bottom: 0;
+    left: 7px;
+    right: auto;
+    width: 2px;
+    height: auto;
+  }
+
+  .milestones li {
+    padding-top: 0;
+  }
+
+  .milestones li::before {
+    left: -30px;
+    top: 2px;
+  }
+
+  .cert-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .award {
+    padding: 22px;
+  }
+
+  .cert-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.about-life .prose h2 {
+  font-size: 1.3rem;
+  margin: 0 0 16px;
+}
+
+.cert-note {
+  margin: 20px 0 0;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+@media (max-width: 900px) {
+  .about-card {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    max-width: none;
+  }
+
+  .about-portrait {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+}
+
+@media (max-width: 560px) {
+  .about-card {
+    grid-template-columns: 1fr;
+  }
+
+  .about-portrait {
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media (max-width: 900px) {
+  .award-photo {
+    max-width: 480px;
+  }
+}

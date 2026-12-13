@@ -32,9 +32,9 @@ business subjects and which ones matter most.
 
 ## What I did
 
-- **Scraped** the rankings and **matched** Web of Science papers to researchers with Python and fuzzy matching.
+- **Built a Python pipeline** on public ranking and publication data.
 - **Rebuilt the formula** and estimated the Editor indicator from the published scores by bounding its values.
-- **Modelled what-ifs:** growth scenarios against world and national benchmarks, and what one Q1 paper is worth next to one TOP paper.
+- **Analyzed which publication indicators drive each subject's score**, including what one Q1 paper is worth next to one TOP paper.
 
 ## Result
 

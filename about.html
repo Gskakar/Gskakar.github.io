@@ -5,27 +5,85 @@ description: From Delhi to Edmonton, how I got into data and what I do outside o
 ---
 {%- assign profile = site.data.profile -%}
 
-<header class="page-head">
-  <h1>About</h1>
-</header>
+<div class="about-top">
+  <div>
+    <header class="page-head">
+      <p class="kicker">About</p>
+      <h1>Hi, I'm Gurkeerat.</h1>
+      <p class="about-lead">I work with data so the people making decisions can trust the numbers in front of them.</p>
+    </header>
 
-<div class="about">
+    <div class="prose">
+      <p>
+        I grew up in Delhi and moved to Edmonton in 2022 to study Computing Science at the University of Alberta.
+        Statistics and database courses got me into data, and internships turned it into work.
+      </p>
+      <p>
+        This year, at the AI Centre for Decision Analytics, I rebuilt the research scoring behind two global
+        business-school rankings and presented the analysis to School of Business leadership. I'm also a research
+        assistant on an SSHRC-funded project, working with household survey data on energy and internet access.
+      </p>
+      <p>
+        On every project, I check each figure against its source before it goes into a report, and I explain
+        results in plain terms for the people who use them.
+      </p>
+    </div>
+  </div>
+
+  <aside class="about-card">
+    <img class="about-portrait" src="{{ profile.headshot | relative_url }}" alt="Portrait of Gurkeerat Singh Kakar" width="400" height="600">
+    <dl class="facts">
+      <div><dt>Based in</dt><dd>{{ profile.location }}</dd></div>
+      <div><dt>From</dt><dd>Delhi, India</dd></div>
+      <div><dt>Studying</dt><dd>BSc Computing Science, UAlberta, Dec 2026</dd></div>
+      <div><dt>Languages</dt><dd>English, Punjabi, Hindi, Spanish</dd></div>
+      <div><dt>Open to</dt><dd>Full-time data and BI roles from January 2027</dd></div>
+    </dl>
+  </aside>
+</div>
+
+<section class="block">
+  <h2 class="block-title">Along the way</h2>
+  <ol class="milestones">
+    <li>
+      <span class="milestone-year">2022</span>
+      <p>Moved from Delhi to Edmonton to start Computing Science at UAlberta.</p>
+    </li>
+    <li>
+      <span class="milestone-year">2024</span>
+      <p>Became VP Internal of the International Students' Association, serving 9,000+ students.</p>
+    </li>
+    <li>
+      <span class="milestone-year">2025</span>
+      <p>Built Power BI reporting at Skill-Up, then joined an SSHRC-funded research team.</p>
+    </li>
+    <li>
+      <span class="milestone-year">2026</span>
+      <p>Analyzed two global rankings for the School of Business at AI4DA.</p>
+    </li>
+    <li class="is-next">
+      <span class="milestone-year">2027</span>
+      <p>Ready to start full-time in January, after graduating in December 2026. <a href="{{ '/contact/' | relative_url }}">Get in touch</a></p>
+    </li>
+  </ol>
+</section>
+
+<section class="block">
+  <h2 class="block-title">Leadership</h2>
   <div class="prose">
     <p>
-      I grew up in Delhi and moved to Edmonton in 2022 to study Computing Science at the University of Alberta.
-      Statistics and database courses got me into data, and internships turned it into work.
+      As Vice President Internal of the International Students' Association, I revived the I&#8209;Card discount
+      program and restructured our internal teams. That work earned the
+      <a href="{{ '/awards/' | relative_url }}">Students' Union Award for Global Connection</a>.
     </p>
+  </div>
+</section>
+
+<section class="block about-life">
+  <div class="prose">
+    <h2 class="block-title">Outside work</h2>
     <p>
-      This year I rebuilt how two global university rankings are calculated at the AI Centre for Decision Analytics,
-      and worked with household survey data on energy and internet access. On every project, I check each figure
-      against its source before it goes into a report.
-    </p>
-    <p>
-      I was Vice President Internal of the International Students' Association for a year and received the
-      <a href="{{ '/awards/' | relative_url }}">UASU Global Connection Award</a> for that work.
-    </p>
-    <p>
-      Outside work, I play amateur football and follow European football closely, mostly for the tactics.
+      I play amateur football and follow European football closely, mostly for the tactics.
       I also sing and perform, read biographies, and cook to switch off when life gets busy.
     </p>
   </div>
@@ -44,4 +102,4 @@ description: From Delhi to Edmonton, how I got into data and what I do outside o
       <figcaption>Intramural football</figcaption>
     </figure>
   </div>
-</div>
+</section>

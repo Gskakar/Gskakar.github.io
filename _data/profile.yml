@@ -56,7 +56,7 @@ highlights:
 # Skills: three groups shown on the home page, each with one line of proof.
 skills:
   - group: Analysis & modelling
-    proof: Rebuilt a global ranking formula and modelled what-if growth targets.
+    proof: Rebuilt a global ranking formula and matched its published scores exactly.
     link: /projects/shanghairanking-benchmark/
     items: [Python, Pandas & NumPy, R / RStudio, Regression & panel data, Hypothesis testing, What-if modelling, Fairness audits]
   - group: BI & visualization
