@@ -25,8 +25,8 @@ note: The code lives in private course repositories, per course policy. All data
 
 ## Problem
 
-Two phases. First, a command-line social platform (sign-up, tweets, replies, retweets, hashtags,
-follows, and favourite lists) on a relational database. Then, analytics over Amazon product reviews in a
+The project had two phases. We first built a command-line social platform (sign-up, tweets, replies, retweets, hashtags,
+follows, and favourite lists) on a relational database, then ran analytics on Amazon product reviews in a
 document database.
 
 ## What I did

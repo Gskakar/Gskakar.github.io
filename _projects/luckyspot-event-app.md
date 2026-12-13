@@ -35,6 +35,6 @@ and organizers need tools to run it.
 
 ## What I did
 
-- **Event posters (US 02.04.01 and 02.04.02)**: organizers upload and replace a poster image, stored in Firebase Storage behind a validator and a use-case layer.
+- **Event posters**: organizers can upload and replace a poster image. I stored it in Firebase Storage, with validation and a use-case layer so the logic could be unit tested.
 - **Entrants list**: a Firestore repository, filters, a ViewModel, and an adapter so organizers can see who is waitlisted, selected, or cancelled.
 - **Product backlog**: wrote the prioritized user-story backlog the team planned sprints from.

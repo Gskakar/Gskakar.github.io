@@ -32,7 +32,7 @@ Does air pollution shorten lives once income and healthcare are accounted for? G
 
 ## What I did
 
-- **Built a country panel in Python** from seven World Bank indicators pulled through its API: merged, kept real countries only, and log-transformed skewed variables.
+- **Built a country panel in Python** from seven World Bank indicators pulled through its API, dropped regional and income-group totals so only countries remained, and log-transformed skewed variables.
 - **Modelled life expectancy** on one-year-lagged PM2.5 with pooled OLS, adding income, health spending, population, urbanization, manufacturing, and year fixed effects in steps, with robust (HC1) errors.
 - **Checked that the results hold up** with a two-year lag, an income interaction, and a test on unseen years: trained on 2001-2015, tested on 2016-2020.
 

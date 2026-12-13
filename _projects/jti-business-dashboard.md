@@ -32,6 +32,6 @@ or where repair work piles up.
 
 ## What I did
 
-- **Validated and modelled the multi-table data** in Excel and Python (Pandas, NumPy), then joined it in Tableau.
+- **Checked and cleaned the store, rental, repair, and customer files** in Excel and Python (Pandas), then joined them in one Tableau model.
 - **Built linked dashboards**: a revenue table by store that filters a revenue-by-instrument chart, a repairs breakdown, and a customer map.
-- **Turned each view into a practical recommendation** on staffing, stocking parts, and marketing.
+- **Wrote a recommendation from each view**, on staffing, which parts to stock, and where to focus marketing.
