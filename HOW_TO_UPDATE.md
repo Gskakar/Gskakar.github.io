@@ -92,7 +92,16 @@ never leave your computer.
 - If a value contains a colon followed by a space (`Role: thing`), wrap it in quotes: `"Role: thing"`.
 - In `[a, b, c]` lists, wrap any item that contains a comma in quotes: `["Excel (XLOOKUP, Power Query)", SQL]`.
 
-## 6. Publish
+## 6. Visitor analytics (Umami)
+
+- Tracking is on only when `umami_website_id` in `_config.yml` has a value, and only on gskakar.github.io.
+  Empty the value to turn it off.
+- To stop counting your own visits, open `https://gskakar.github.io/?analytics=off` once in each browser
+  and on each device you use. `?analytics=on` turns counting back on.
+- Links with `?r=code` record the code with the page view, and the site then removes it from the address bar.
+- The events are recorded in `assets/js/analytics.js`.
+
+## 7. Publish
 
 Commit and push to `main`. GitHub Pages rebuilds the site in about a minute:
 

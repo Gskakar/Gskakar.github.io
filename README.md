@@ -55,6 +55,9 @@ Only public or synthetic data is published, and only in aggregated form: public 
 tables and synthetic Sparkov transactions. Internal researcher, faculty, and company data stays
 private.
 
+Visits are counted with Umami, which uses no cookies and stores no personal data. The
+[Privacy page](https://gskakar.github.io/privacy/) explains what is recorded.
+
 ## Contact
 
 [gurkeeratkakar@gmail.com](mailto:gurkeeratkakar@gmail.com) · [LinkedIn](https://www.linkedin.com/in/gurkeeratkakar)

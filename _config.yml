@@ -7,6 +7,9 @@ markdown: kramdown
 permalink: pretty
 includes_dir: includes
 
+# Visitor analytics (Umami Cloud). Paste the website ID from Umami here; leave it empty to turn tracking off.
+umami_website_id: "aa82f940-d0e6-4e6d-a60f-cbd08d2143cc"
+
 # Each file in _projects/ becomes its own page at /projects/<file-name>/
 collections:
   projects:
